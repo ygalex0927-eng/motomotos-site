@@ -16,9 +16,9 @@ import { pages, DL } from '../src/pages.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://motomotos.com';
-const V = '202611201500';            // cache-busting for css/js; also bump the imports in js/v2.js
-const VERSION = '1.1.2';
-const RELEASED = '2026-11-20';
+const V = '202612040100';            // cache-busting for css/js; also bump the imports in js/v2.js
+const VERSION = '1.1.3';
+const RELEASED = '2026-12-04';
 const OG_IMAGE = `${SITE}/assets/film/poster.jpg`;
 const T = { ...copyFor('overseas'), ...copy2For('overseas') };
 

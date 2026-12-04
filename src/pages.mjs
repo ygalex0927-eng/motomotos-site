@@ -197,13 +197,23 @@ ${cta}`,
     nav: 'changelog',
     type: 'WebPage',
     title: 'motomotos changelog — what’s new in the Dynamic Island for Mac',
-    desc: 'Release notes for motomotos, the Dynamic Island app for the Mac notch. Latest: 1.1.2 (November 20, 2026): buying inside the app, clearer trial rules, local date and time formats, and fixes.',
+    desc: 'Release notes for motomotos, the Dynamic Island app for the Mac notch. Latest: 1.1.3 (December 4, 2026): dedicated Music settings with 10 audio visualizers, desktop lyric overlay, bundled music helper, layout modes, account sign-in, and Antigravity support.',
     h1: 'Changelog',
     lead: 'What changed in each version of motomotos. To update, use Settings › General › Check for Updates in the app, or download the latest version any time.',
     published: '2026-10-24',
-    updated: '2026-11-19',
+    updated: '2026-12-04',
     crumbs: [['Changelog', '/changelog/']],
     body: `
+<section class="release">
+  <h2>1.1.3 <time datetime="2026-12-04">December 4, 2026</time></h2>
+  <ul>
+    <li><strong>Dedicated Music settings.</strong> Live collapsed-island preview, toggles and placement for song titles and lyrics, 10 right-side audio visualizer styles (turning persimmon orange while paused), per-player switches, album art on the left, and recognition for Chrome’s YouTube Music web app.</li>
+    <li><strong>Desktop lyric overlay.</strong> A click-through floating lyric window across all Spaces and full-screen apps in three styles (classic capsule, sticky note, and vertical scroll), placed on the left or right and automatically dodging the desktop cat.</li>
+    <li><strong>Bundled music helper.</strong> The website edition now ships motomotos Helper inside the app (updated to 1.0.7 with cover art support) alongside lyrics matching for Spotify, Apple Music, YouTube Music, and NetEase Cloud Music.</li>
+    <li><strong>Daily &amp; Developer layout modes and account sign-in.</strong> Redesigned first-run guide with separate Daily and Developer layouts, Google / Apple / email code sign-in, and device management.</li>
+    <li><strong>Refreshed settings and Antigravity support.</strong> Screen-scale live preview, fluid island controls, and AI session tracking for Antigravity.</li>
+  </ul>
+</section>
 <section class="release">
   <h2>1.1.2 <time datetime="2026-11-20">November 20, 2026</time></h2>
   <ul>

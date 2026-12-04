@@ -3,29 +3,215 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FBF4EF">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Motomotos · 登录</title>
 <link rel="icon" href="/assets/favicon.png">
 <style>
-:root{color-scheme:light;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#242323;background:#f7f6f3}
-*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 5% 10%,#dce8ef 0,transparent 52%),radial-gradient(ellipse at 97% 88%,#f5ddca 0,transparent 51%),#f7f6f3}
-main{width:min(100%,440px);padding:38px 36px 28px;border-radius:22px;background:#fff;box-shadow:0 18px 65px #3029210c;text-align:center}
-img{width:62px;height:62px}h1{font-size:clamp(22px,5vw,28px);line-height:1.2;letter-spacing:-.03em;margin:14px 0 24px}
-form{text-align:left}label{font-size:.87rem;font-weight:600;display:block;margin:0 0 8px}input,button,.action{width:100%;font:inherit;border-radius:12px;padding:13px 15px}
-input{border:1px solid #c7c5c1;background:white;color:#222}input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #bb611e;outline-offset:3px}
-button,.action{cursor:pointer;background:#242322;color:white;border:0;font-weight:650;display:block;text-align:center;margin:14px 0 0;text-decoration:none}
-button:disabled{opacity:.45;cursor:default}.secondary{background:transparent;color:#4b4844;border:1px solid #d9d7d3}
-p{font-size:.94rem;line-height:1.5;color:#605c56;margin:10px 0}#error{color:#9a3c1b}#destination{overflow-wrap:anywhere}
-footer{display:flex;justify-content:center;gap:18px;margin:24px 0 0}footer a{font-size:.78rem;color:#615c56}
-[hidden],p:empty{display:none!important}@media(max-width:440px){main{padding:28px 22px 24px}}
+:root{color-scheme:light;--ease:cubic-bezier(.23,1,.32,1);--ink:#2A1A14;--sub:#75655E;--line:rgba(42,26,20,.16);--wash:#FCEDE5;--accent:#C74B29;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans","Segoe UI",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{min-height:100svh;background:#FBF4EF;overflow-x:hidden;display:flex;flex-direction:column;position:relative}
+[hidden]{display:none!important}
+.disp{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Hiragino Sans",sans-serif}
+/* warm mist */
+.mist{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.blob{position:absolute;border-radius:50%;filter:blur(64px);transition:transform 1400ms var(--ease)}
+.blob.a{animation:fa 22s ease-in-out infinite alternate}.blob.b{animation:fb 26s ease-in-out infinite alternate}.blob.c{animation:fc 19s ease-in-out infinite alternate}
+@keyframes fa{to{translate:90px -50px}}@keyframes fb{to{translate:-110px 40px}}@keyframes fc{to{translate:60px 70px}}
+body[data-state=done] .blob{transform:scale(1.18)}
+.grain{position:fixed;inset:0;width:100%;height:100%;opacity:.22;mix-blend-mode:soft-light;pointer-events:none;z-index:1}
+/* header and footer */
+header{position:relative;z-index:3;padding:18px 28px}
+.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;transition:opacity 160ms var(--ease)}
+.brand:hover{opacity:.72}
+.brand img{width:22px;height:22px;border-radius:6px}
+footer{position:relative;z-index:3;display:flex;justify-content:center;gap:20px;padding:24px 16px 22px}
+.tlink{position:relative;background:none;border:0;padding:1px 0;cursor:pointer;color:var(--sub);font:inherit;font-size:13px;text-decoration:none;transition:color 160ms var(--ease)}
+.tlink::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 260ms var(--ease)}
+.tlink:hover{color:#B8421F}.tlink:hover::after{transform:scaleX(1)}
+footer .tlink{color:rgba(255,244,236,.92)}footer .tlink:hover{color:#fff}
+a:focus-visible,button:focus-visible{outline:3px solid rgba(226,128,88,.55);outline-offset:3px;border-radius:6px}
+/* stage */
+main{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;padding:56px 20px 64px}
+.catpos{position:relative;z-index:2;width:96px;height:92px;margin-bottom:-8.5px;animation:catin 760ms var(--ease) 620ms both}
+@keyframes catin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+body[data-state=done] .hopper{animation:hop 860ms 380ms both}
+@keyframes hop{0%{transform:none;animation-timing-function:cubic-bezier(.2,.7,.3,1)}42%{transform:translateY(-26px);animation-timing-function:cubic-bezier(.55,0,.8,.45)}100%{transform:none}}
+.breathe{transform-origin:50% 95%;transform-box:view-box;animation:breathe 3.8s ease-in-out infinite;display:block}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.016,.99)}}
+.cblink{transform-box:fill-box;transform-origin:center;animation:cblink 5.2s infinite}
+@keyframes cblink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.ear-l{transform-box:fill-box;transform-origin:80% 100%;animation:twitch 7.4s infinite}
+@keyframes twitch{0%,90%,100%{transform:none}92%{transform:rotate(-9deg)}94.5%{transform:none}}
+.headg{transform-origin:50px 90px;transition:transform 260ms var(--ease)}
+.pup{transition:transform 160ms var(--ease)}
+.cat .happy{display:none}
+body[data-state=done] .cat .happy{display:inline}
+body[data-state=done] .cat .open{display:none}
+.blushin{animation:fade2 600ms var(--ease) 500ms both}
+@keyframes fade2{from{opacity:0}to{opacity:1}}
+.pill{position:relative;z-index:1;min-width:220px;max-width:92vw;height:56px;padding:0 28px;border-radius:28px;background:#000;color:#F5F5F7;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 20px 44px rgba(42,26,20,.26),inset 0 1px 0 rgba(255,255,255,.08);animation:grow 640ms var(--ease) 120ms both}
+@keyframes grow{from{opacity:0;transform:scale(.42,.6)}to{opacity:1;transform:none}}
+.pill h1{margin:0;font-size:18px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill h1.swap{animation:fadein 300ms var(--ease) both}
+@keyframes fadein{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.dot{display:none;width:8px;height:8px;flex:none;border-radius:50%}
+body[data-state=done] .dot{display:block;background:#34C759;box-shadow:0 0 10px rgba(52,199,89,.9)}
+body[data-state=expired] .dot{display:block;background:#FFB340;box-shadow:0 0 10px rgba(255,179,64,.9);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+.spark{position:absolute;left:50%;top:50%;border-radius:50%;background:#FFF3EA;box-shadow:0 0 10px rgba(255,214,180,.95);opacity:0;pointer-events:none;animation:spark 1500ms var(--ease) both}
+@keyframes spark{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}12%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1)}}
+/* content */
+.panel{width:100%;max-width:340px;margin-top:24px;display:flex;flex-direction:column}
+.lead{margin:0 0 22px;font-size:14px;line-height:1.6;color:var(--sub);text-align:center;overflow-wrap:anywhere}
+.lead strong{color:var(--ink);font-weight:600}
+body[data-state=done] .lead,body[data-state=expired] .lead{font-size:15px;color:#4A342B;margin-bottom:24px}
+.enter{animation:enter 420ms var(--ease) both}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+form{display:flex;flex-direction:column}
+label{display:block;font-size:12.5px;font-weight:600;color:#4A342B;margin:0 0 6px 2px}
+input{width:100%;height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.92);padding:0 14px;font:inherit;font-size:16px;color:var(--ink);box-shadow:0 1px 2px rgba(42,26,20,.05);transition:border-color 180ms var(--ease),box-shadow 220ms var(--ease)}
+input:focus{outline:none;border-color:rgba(199,75,41,.75);box-shadow:0 0 0 4px rgba(226,128,88,.2)}
+#code{height:56px;text-align:center;font-size:28px;font-weight:600;letter-spacing:.42em;padding-left:.42em;font-variant-numeric:tabular-nums;font-family:ui-rounded,"SF Pro Rounded",-apple-system,sans-serif}
+body.bad #code{border-color:rgba(179,40,28,.6);box-shadow:0 0 0 4px rgba(179,40,28,.1)}
+#error{margin:-8px 0 16px;font-size:13px;color:#B3281C;text-align:center}
+#error:empty{display:none}
+.mbtn{position:relative;overflow:hidden;cursor:pointer;width:100%;height:42px;margin-top:14px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:14.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 14px;text-decoration:none;box-shadow:0 1px 2px rgba(42,26,20,.08);transition:transform 120ms var(--ease),box-shadow 220ms var(--ease),opacity 160ms}
+.mbtn::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.13);transform:scaleX(0);transform-origin:left;transition:transform 340ms var(--ease)}
+.mbtn:hover{box-shadow:0 8px 20px rgba(150,50,20,.22)}
+.mbtn:hover::before{transform:scaleX(1)}
+.mbtn:active{transform:scale(.985)}
+.mbtn:disabled{opacity:.55;cursor:default;transform:none}
+.mbtn:disabled::before{transform:scaleX(0)}
+.mbtn.busy::after{content:"";width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin 900ms linear infinite;order:-1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mbtn.dark{background:#1F1410;border-color:#1F1410}
+#edit{align-self:center;margin-top:16px}
+@media (max-width:480px){main{padding-top:32px}header{padding:14px 18px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:1ms!important}}
 </style>
 <script src="./login.js" defer></script>
-</head><body><main>
-<img src="/assets/icon-256.png" alt="Motomotos" width="62" height="62">
-<h1 id="heading">使用电子邮件登录</h1>
-<p id="destination"></p><p id="error" role="alert"></p>
-<form id="emailForm" hidden><label id="mailLabel" for="email">电子邮件</label><input id="email" type="email" maxlength="254" autocomplete="email" required><button id="send" type="submit">继续使用电子邮件</button></form>
-<form id="codeForm" hidden><label id="codeLabel" for="code">邮箱验证码</label><input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required><button id="verify" type="submit">登录并返回 Motomotos</button><button id="edit" class="secondary" type="button">更换邮箱或重新发送</button></form>
-<a class="action" id="open" href="motomotos://auth/start/email">打开 Motomotos</a>
-<footer><a id="terms" href="/terms.html" target="_blank" rel="noopener">服务条款</a><a id="privacy" href="/privacy.html" target="_blank" rel="noopener">隐私政策</a></footer>
-</main></body></html>
+</head>
+<body data-state="email">
+<div class="mist" aria-hidden="true">
+  <div class="blob c" style="left:-12%;top:-160px;width:46%;height:380px;background:#B8C6D6;opacity:.85"></div>
+  <div class="blob a" style="left:60%;top:-90px;width:44%;height:340px;background:#D3BEB8;opacity:.9"></div>
+  <div class="blob b" style="left:28%;top:40%;width:46%;height:360px;background:#E0A68F;opacity:.7"></div>
+  <div class="blob a" style="left:-14%;top:66%;width:54%;height:420px;background:#E28058;opacity:.9"></div>
+  <div class="blob c" style="left:56%;top:70%;width:52%;height:400px;background:#D45530;opacity:.9"></div>
+</div>
+<svg class="grain" aria-hidden="true"><filter id="grainF"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#grainF)"></rect></svg>
+<header><a class="brand" href="/"><img src="/assets/icon-256.png" alt="" width="22" height="22">motomotos</a></header>
+<main>
+  <div class="catpos"><div class="hopper">
+<svg class="cat breathe" id="cat" viewBox="0 2 100 96" width="96" height="92" aria-hidden="true">
+            <defs>
+              <radialGradient id="mcHead" gradientUnits="userSpaceOnUse" cx="51.84" cy="54.84" r="54" fx="62.88" fy="27.81"><stop offset="0" stop-color="#F7B566"></stop><stop offset="0.22" stop-color="#EFA14C"></stop><stop offset="0.52" stop-color="#EA882F"></stop><stop offset="0.8" stop-color="#E2702A"></stop><stop offset="1" stop-color="#C95A1E"></stop></radialGradient>
+              <radialGradient id="mcVig" gradientUnits="userSpaceOnUse" cx="50" cy="54.84" r="46" gradientTransform="translate(0 7.46) scale(1 0.864)"><stop offset="0.652" stop-color="#A8400C" stop-opacity="0"></stop><stop offset="1" stop-color="#A8400C" stop-opacity="0.42"></stop></radialGradient>
+              <radialGradient id="mcCheek"><stop offset="0" stop-color="#F39A4C" stop-opacity="0.38"></stop><stop offset="1" stop-color="#F39A4C" stop-opacity="0"></stop></radialGradient>
+              <linearGradient id="mcChin" gradientUnits="userSpaceOnUse" x1="0" y1="77.1" x2="0" y2="93"><stop offset="0" stop-color="#F08A5E" stop-opacity="0"></stop><stop offset="1" stop-color="#F08A5E" stop-opacity="0.5"></stop></linearGradient>
+              <radialGradient id="mcSheen"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></radialGradient>
+              <radialGradient id="mcSpec"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"></stop><stop offset="0.32" stop-color="#FFFFFF" stop-opacity="0.95"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></radialGradient>
+              <radialGradient id="mcShade"><stop offset="0" stop-color="#A8400C" stop-opacity="0.22"></stop><stop offset="0.57" stop-color="#A8400C" stop-opacity="0.22"></stop><stop offset="1" stop-color="#A8400C" stop-opacity="0"></stop></radialGradient>
+              <radialGradient id="mcSclera" fx="0.57" fy="0.34" r="0.55"><stop offset="0" stop-color="#FFFBE6"></stop><stop offset="0.68" stop-color="#F8ECC2"></stop><stop offset="1" stop-color="#EBCF99"></stop></radialGradient>
+              <linearGradient id="mcLid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A0521A" stop-opacity="0.32"></stop><stop offset="0.38" stop-color="#A0521A" stop-opacity="0"></stop></linearGradient>
+              <radialGradient id="mcPupil" fx="0.35" fy="0.7"><stop offset="0" stop-color="#3C3631"></stop><stop offset="0.6" stop-color="#1A1714"></stop><stop offset="1" stop-color="#0E0C0B"></stop></radialGradient>
+              <linearGradient id="mcEarO" gradientUnits="userSpaceOnUse" x1="17.14" y1="8.4" x2="21.52" y2="36.94"><stop offset="0" stop-color="#F4A855"></stop><stop offset="0.5" stop-color="#E8842C"></stop><stop offset="1" stop-color="#D5631E"></stop></linearGradient>
+              <linearGradient id="mcEarOcc" gradientUnits="userSpaceOnUse" x1="0" y1="18.6" x2="0" y2="32.87"><stop offset="0" stop-color="#8A3A08" stop-opacity="0"></stop><stop offset="1" stop-color="#8A3A08" stop-opacity="0.35"></stop></linearGradient>
+              <linearGradient id="mcEarI" gradientUnits="userSpaceOnUse" x1="16.05" y1="13.5" x2="23.71" y2="30.83"><stop offset="0" stop-color="#F2AE84"></stop><stop offset="0.55" stop-color="#E6875B"></stop><stop offset="1" stop-color="#D06C46"></stop></linearGradient>
+              <radialGradient id="mcPaw" fx="0.65" fy="0.32"><stop offset="0" stop-color="#FFD7A6"></stop><stop offset="0.35" stop-color="#F6A659"></stop><stop offset="0.8" stop-color="#DE7A30"></stop><stop offset="1" stop-color="#B85A1C"></stop></radialGradient>
+              <radialGradient id="mcDrop"><stop offset="0" stop-color="#5A2006" stop-opacity="0.4"></stop><stop offset="1" stop-color="#5A2006" stop-opacity="0"></stop></radialGradient>
+              <radialGradient id="mcBlush"><stop offset="0" stop-color="#FF5F72" stop-opacity="0.5"></stop><stop offset="1" stop-color="#FF5F72" stop-opacity="0"></stop></radialGradient>
+              <clipPath id="mcHeadClip"><path d="M50 13.5C75.76 13.5 96 32.39 96 56.43C96 76.91 75.76 93 50 93C24.24 93 4 76.91 4 56.43C4 32.39 24.24 13.5 50 13.5Z"></path></clipPath>
+              <clipPath id="mcEyeL"><ellipse cx="32.1" cy="50.3" rx="10.5" ry="12.35"></ellipse></clipPath>
+              <clipPath id="mcEyeR"><ellipse cx="67.9" cy="50.3" rx="10.5" ry="12.35"></ellipse></clipPath>
+            </defs>
+            <ellipse cx="50" cy="95.2" rx="34" ry="3.6" fill="url(#mcDrop)"></ellipse>
+            <g class="headg">
+              <g class="ear-l">
+                <path d="M10.13 38.98C7.61 29.81 7.83 18.6 10.57 13.3Q12.1 8.4 16.7 9.63C24.81 11.26 33.13 14.32 39.05 19.11Z" fill="url(#mcEarO)"></path>
+                <path d="M10.13 38.98C7.61 29.81 7.83 18.6 10.57 13.3Q12.1 8.4 16.7 9.63C24.81 11.26 33.13 14.32 39.05 19.11Z" fill="url(#mcEarOcc)" stroke="#FFD09A" stroke-opacity="0.4" stroke-width="0.7"></path>
+                <path d="M14.51 31.85C13.2 26.24 13.42 20.12 15.17 16.15Q16.27 13.5 18.46 14.93C23.28 15.95 27.88 17.98 31.38 20.63Z" fill="url(#mcEarI)"></path>
+              </g>
+              <g transform="translate(100 0) scale(-1 1)">
+                <path d="M10.13 38.98C7.61 29.81 7.83 18.6 10.57 13.3Q12.1 8.4 16.7 9.63C24.81 11.26 33.13 14.32 39.05 19.11Z" fill="url(#mcEarO)"></path>
+                <path d="M10.13 38.98C7.61 29.81 7.83 18.6 10.57 13.3Q12.1 8.4 16.7 9.63C24.81 11.26 33.13 14.32 39.05 19.11Z" fill="url(#mcEarOcc)" stroke="#FFD09A" stroke-opacity="0.4" stroke-width="0.7"></path>
+                <path d="M14.51 31.85C13.2 26.24 13.42 20.12 15.17 16.15Q16.27 13.5 18.46 14.93C23.28 15.95 27.88 17.98 31.38 20.63Z" fill="url(#mcEarI)"></path>
+              </g>
+              <path d="M50 13.5C75.76 13.5 96 32.39 96 56.43C96 76.91 75.76 93 50 93C24.24 93 4 76.91 4 56.43C4 32.39 24.24 13.5 50 13.5Z" fill="url(#mcHead)"></path>
+              <g clip-path="url(#mcHeadClip)">
+                <rect x="0" y="0" width="100" height="100" fill="url(#mcVig)"></rect>
+                <ellipse cx="26.08" cy="72.33" rx="13" ry="9" fill="url(#mcCheek)"></ellipse>
+                <ellipse cx="73.92" cy="72.33" rx="13" ry="9" fill="url(#mcCheek)"></ellipse>
+                <rect x="0" y="77.1" width="100" height="16" fill="url(#mcChin)"></rect>
+                <ellipse cx="59.2" cy="24.63" rx="24" ry="13" fill="url(#mcSheen)"></ellipse>
+              </g>
+              <path d="M50 13.5C75.76 13.5 96 32.39 96 56.43C96 76.91 75.76 93 50 93C24.24 93 4 76.91 4 56.43C4 32.39 24.24 13.5 50 13.5Z" fill="none" stroke="#8E3A0A" stroke-opacity="0.18" stroke-width="0.8"></path>
+              <g class="pup spec">
+                <ellipse cx="69.1" cy="22.6" rx="4" ry="2.8" fill="url(#mcSpec)" transform="rotate(-20 69.1 22.6)"></ellipse>
+                <circle cx="79.8" cy="31.6" r="1.6" fill="url(#mcSpec)"></circle>
+              </g>
+              <ellipse cx="32.1" cy="51.8" rx="14" ry="15" fill="url(#mcShade)"></ellipse>
+              <ellipse cx="67.9" cy="51.8" rx="14" ry="15" fill="url(#mcShade)"></ellipse>
+              <g class="happy">
+                <g class="blushin">
+                  <ellipse cx="19.64" cy="64.38" rx="8" ry="5" fill="url(#mcBlush)"></ellipse>
+                  <ellipse cx="80.36" cy="64.38" rx="8" ry="5" fill="url(#mcBlush)"></ellipse>
+                </g>
+                <path d="M25.1 54.2Q32.1 45.2 39.1 54.2M60.9 54.2Q67.9 45.2 74.9 54.2" fill="none" stroke="#FFC890" stroke-opacity="0.45" stroke-width="3.4" stroke-linecap="round"></path>
+                <path d="M25.1 53.3Q32.1 44.3 39.1 53.3M60.9 53.3Q67.9 44.3 74.9 53.3" fill="none" stroke="#3A1A08" stroke-width="2.7" stroke-linecap="round"></path>
+              </g>
+              <g class="open">
+                <g class="cblink">
+                  <ellipse cx="32.1" cy="50.3" rx="11.4" ry="13.25" fill="#B8561A" fill-opacity="0.45"></ellipse>
+                  <ellipse cx="32.1" cy="50.3" rx="10.5" ry="12.35" fill="url(#mcSclera)"></ellipse>
+                  <ellipse cx="32.1" cy="50.3" rx="10.5" ry="12.35" fill="url(#mcLid)"></ellipse>
+                  <g clip-path="url(#mcEyeL)"><g class="pup eye">
+                    <circle cx="35.8" cy="50.9" r="6" fill="url(#mcPupil)"></circle>
+                    <circle cx="38.94" cy="48.28" r="1.7" fill="#FFFFFF" fill-opacity="0.96"></circle>
+                    <circle cx="32.91" cy="53.77" r="0.71" fill="#FFFFFF" fill-opacity="0.5"></circle>
+                  </g></g>
+                  <ellipse cx="32.1" cy="50.3" rx="10.5" ry="12.35" fill="none" stroke="#B86A2A" stroke-opacity="0.55" stroke-width="0.8"></ellipse>
+                </g>
+                <g class="cblink">
+                  <ellipse cx="67.9" cy="50.3" rx="11.4" ry="13.25" fill="#B8561A" fill-opacity="0.45"></ellipse>
+                  <ellipse cx="67.9" cy="50.3" rx="10.5" ry="12.35" fill="url(#mcSclera)"></ellipse>
+                  <ellipse cx="67.9" cy="50.3" rx="10.5" ry="12.35" fill="url(#mcLid)"></ellipse>
+                  <g clip-path="url(#mcEyeR)"><g class="pup eye">
+                    <circle cx="64.2" cy="50.9" r="6" fill="url(#mcPupil)"></circle>
+                    <circle cx="67.34" cy="48.28" r="1.7" fill="#FFFFFF" fill-opacity="0.96"></circle>
+                    <circle cx="61.31" cy="53.77" r="0.71" fill="#FFFFFF" fill-opacity="0.5"></circle>
+                  </g></g>
+                  <ellipse cx="67.9" cy="50.3" rx="10.5" ry="12.35" fill="none" stroke="#B86A2A" stroke-opacity="0.55" stroke-width="0.8"></ellipse>
+                </g>
+              </g>
+            </g>
+            <ellipse cx="37" cy="93.05" rx="6.2" ry="3" fill="url(#mcDrop)"></ellipse>
+            <ellipse cx="63" cy="93.05" rx="6.2" ry="3" fill="url(#mcDrop)"></ellipse>
+            <circle cx="37" cy="89" r="5.4" fill="url(#mcPaw)" stroke="#7E3408" stroke-opacity="0.4" stroke-width="0.6"></circle>
+            <circle cx="63" cy="89" r="5.4" fill="url(#mcPaw)" stroke="#7E3408" stroke-opacity="0.4" stroke-width="0.6"></circle>
+            <ellipse cx="39.27" cy="86.62" rx="1.08" ry="0.86" fill="#FFFFFF" fill-opacity="0.8"></ellipse>
+            <ellipse cx="65.27" cy="86.62" rx="1.08" ry="0.86" fill="#FFFFFF" fill-opacity="0.8"></ellipse>
+          </svg>
+  </div></div>
+  <div class="pill" id="pill"><span class="dot" aria-hidden="true"></span><h1 class="disp" id="heading">使用电子邮件登录</h1></div>
+  <div class="panel">
+    <p class="lead enter" id="destination" style="animation-delay:700ms"></p>
+    <p id="error" role="alert"></p>
+    <form id="emailForm" class="enter" style="animation-delay:780ms" hidden>
+      <label id="mailLabel" for="email">电子邮件</label>
+      <input id="email" type="email" maxlength="254" autocomplete="email" placeholder="name@example.com" required>
+      <button id="send" class="mbtn" type="submit">继续使用电子邮件</button>
+    </form>
+    <form id="codeForm" hidden>
+      <label id="codeLabel" for="code">邮箱验证码</label>
+      <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="······" required>
+      <button id="verify" class="mbtn" type="submit">登录并返回 Motomotos</button>
+      <button id="edit" class="tlink" type="button">更换邮箱或重新发送</button>
+    </form>
+    <a class="mbtn" id="open" href="motomotos://auth/start/email" hidden>打开 Motomotos</a>
+  </div>
+</main>
+<footer><a class="tlink" id="terms" href="/terms.html" target="_blank" rel="noopener">服务条款</a><a class="tlink" id="privacy" href="/privacy.html" target="_blank" rel="noopener">隐私政策</a></footer>
+</body></html>
