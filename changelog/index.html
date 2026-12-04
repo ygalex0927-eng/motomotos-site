@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>motomotos changelog — what’s new in the Dynamic Island for Mac</title>
-<meta name="description" content="Release notes for motomotos, the Dynamic Island app for the Mac notch. Latest: 1.1.3 (December 4, 2026): dedicated Music settings with 10 audio visualizers, desktop lyric overlay, bundled music helper, layout modes, account sign-in, and Antigravity support.">
+<meta name="description" content="Release notes for motomotos, the Dynamic Island app for the Mac notch. Latest: 1.1.4 (December 4, 2026): hardware-bound encrypted local vault eliminating macOS Keychain password prompts, plus account-bound overseas lifetime unlock for up to 3 Macs without pasting license keys.">
 <link rel="canonical" href="https://motomotos.com/changelog/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="motomotos">
 <meta property="og:title" content="motomotos changelog — what’s new in the Dynamic Island for Mac">
-<meta property="og:description" content="Release notes for motomotos, the Dynamic Island app for the Mac notch. Latest: 1.1.3 (December 4, 2026): dedicated Music settings with 10 audio visualizers, desktop lyric overlay, bundled music helper, layout modes, account sign-in, and Antigravity support.">
+<meta property="og:description" content="Release notes for motomotos, the Dynamic Island app for the Mac notch. Latest: 1.1.4 (December 4, 2026): hardware-bound encrypted local vault eliminating macOS Keychain password prompts, plus account-bound overseas lifetime unlock for up to 3 Macs without pasting license keys.">
 <meta property="og:url" content="https://motomotos.com/changelog/">
 <meta property="og:image" content="https://motomotos.com/assets/film/poster.jpg">
 <meta property="og:image:width" content="1920">
@@ -17,15 +17,15 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="motomotos changelog — what’s new in the Dynamic Island for Mac">
-<meta name="twitter:description" content="Release notes for motomotos, the Dynamic Island app for the Mac notch. Latest: 1.1.3 (December 4, 2026): dedicated Music settings with 10 audio visualizers, desktop lyric overlay, bundled music helper, layout modes, account sign-in, and Antigravity support.">
+<meta name="twitter:description" content="Release notes for motomotos, the Dynamic Island app for the Mac notch. Latest: 1.1.4 (December 4, 2026): hardware-bound encrypted local vault eliminating macOS Keychain password prompts, plus account-bound overseas lifetime unlock for up to 3 Macs without pasting license keys.">
 <meta name="twitter:image" content="https://motomotos.com/assets/film/poster.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://motomotos.com/#org","name":"motomotos","url":"https://motomotos.com/","logo":"https://motomotos.com/assets/icon-256.png","email":"support@motomotos.com","sameAs":["https://github.com/ygalex0927-eng/motomotos-releases"]},{"@type":"WebPage","@id":"https://motomotos.com/changelog/#page","url":"https://motomotos.com/changelog/","name":"motomotos changelog — what’s new in the Dynamic Island for Mac","description":"Release notes for motomotos, the Dynamic Island app for the Mac notch. Latest: 1.1.3 (December 4, 2026): dedicated Music settings with 10 audio visualizers, desktop lyric overlay, bundled music helper, layout modes, account sign-in, and Antigravity support.","dateModified":"2026-12-04","inLanguage":"en","isPartOf":{"@id":"https://motomotos.com/#site"},"about":{"@id":"https://motomotos.com/#app"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://motomotos.com/"},{"@type":"ListItem","position":2,"name":"Changelog","item":"https://motomotos.com/changelog/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://motomotos.com/#org","name":"motomotos","url":"https://motomotos.com/","logo":"https://motomotos.com/assets/icon-256.png","email":"support@motomotos.com","sameAs":["https://github.com/ygalex0927-eng/motomotos-releases"]},{"@type":"WebPage","@id":"https://motomotos.com/changelog/#page","url":"https://motomotos.com/changelog/","name":"motomotos changelog — what’s new in the Dynamic Island for Mac","description":"Release notes for motomotos, the Dynamic Island app for the Mac notch. Latest: 1.1.4 (December 4, 2026): hardware-bound encrypted local vault eliminating macOS Keychain password prompts, plus account-bound overseas lifetime unlock for up to 3 Macs without pasting license keys.","dateModified":"2026-12-04","inLanguage":"en","isPartOf":{"@id":"https://motomotos.com/#site"},"about":{"@id":"https://motomotos.com/#app"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://motomotos.com/"},{"@type":"ListItem","position":2,"name":"Changelog","item":"https://motomotos.com/changelog/"}]}]}</script>
 <meta name="theme-color" content="#0B0B0D">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/icon-256.png">
 <link rel="stylesheet" href="/assets/fonts/jb.css">
-<link rel="stylesheet" href="/css/v2.css?v=202612040100">
-<link rel="stylesheet" href="/css/page.css?v=202612040100">
+<link rel="stylesheet" href="/css/v2.css?v=202612040600">
+<link rel="stylesheet" href="/css/page.css?v=202612040600">
 </head>
 <body>
 <header class="bar">
@@ -39,6 +39,13 @@
 <h1>Changelog</h1>
 <p class="lead">What changed in each version of motomotos. To update, use Settings › General › Check for Updates in the app, or download the latest version any time.</p>
 <p class="updated">Updated <time datetime="2026-12-04">December 4, 2026</time></p>
+<section class="release">
+  <h2>1.1.4 <time datetime="2026-12-04">December 4, 2026</time></h2>
+  <ul>
+    <li><strong>No more macOS Keychain prompts.</strong> Local trial and account secrets now live in a hardware-bound AES-256-GCM encrypted vault (<code>0600</code> permissions) with one-time prompt-free migration from the legacy login keychain, and hourly trial checks stop once licensed or expired.</li>
+    <li><strong>Account-bound overseas lifetime unlock.</strong> Overseas Creem purchases bind directly to your signed-in motomotos account (Google, Apple, or email code) — sign in on up to 3 of your Macs to unlock automatically without pasting license keys, or unbind an older Mac in Account settings to move a seat. Legacy license keys remain supported under Restore Purchase.</li>
+  </ul>
+</section>
 <section class="release">
   <h2>1.1.3 <time datetime="2026-12-04">December 4, 2026</time></h2>
   <ul>

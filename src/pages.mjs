@@ -197,13 +197,20 @@ ${cta}`,
     nav: 'changelog',
     type: 'WebPage',
     title: 'motomotos changelog — what’s new in the Dynamic Island for Mac',
-    desc: 'Release notes for motomotos, the Dynamic Island app for the Mac notch. Latest: 1.1.3 (December 4, 2026): dedicated Music settings with 10 audio visualizers, desktop lyric overlay, bundled music helper, layout modes, account sign-in, and Antigravity support.',
+    desc: 'Release notes for motomotos, the Dynamic Island app for the Mac notch. Latest: 1.1.4 (December 4, 2026): hardware-bound encrypted local vault eliminating macOS Keychain password prompts, plus account-bound overseas lifetime unlock for up to 3 Macs without pasting license keys.',
     h1: 'Changelog',
     lead: 'What changed in each version of motomotos. To update, use Settings › General › Check for Updates in the app, or download the latest version any time.',
     published: '2026-10-24',
     updated: '2026-12-04',
     crumbs: [['Changelog', '/changelog/']],
     body: `
+<section class="release">
+  <h2>1.1.4 <time datetime="2026-12-04">December 4, 2026</time></h2>
+  <ul>
+    <li><strong>No more macOS Keychain prompts.</strong> Local trial and account secrets now live in a hardware-bound AES-256-GCM encrypted vault (<code>0600</code> permissions) with one-time prompt-free migration from the legacy login keychain, and hourly trial checks stop once licensed or expired.</li>
+    <li><strong>Account-bound overseas lifetime unlock.</strong> Overseas Creem purchases bind directly to your signed-in motomotos account (Google, Apple, or email code) — sign in on up to 3 of your Macs to unlock automatically without pasting license keys, or unbind an older Mac in Account settings to move a seat. Legacy license keys remain supported under Restore Purchase.</li>
+  </ul>
+</section>
 <section class="release">
   <h2>1.1.3 <time datetime="2026-12-04">December 4, 2026</time></h2>
   <ul>

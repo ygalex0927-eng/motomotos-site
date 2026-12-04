@@ -48,7 +48,7 @@ const en = {
   'price.eyebrow': '06 — Pricing', 'price.h': 'One price.<br><em>Yours to keep.</em>',
   'price.trial': '10 days, every feature. Then:', 'price.amount': '$4.99', 'price.unit': 'once',
   'price.b1': 'No subscription, ever', 'price.b2': 'Future Mac updates included', 'price.b3': 'Use it on up to 3 of your Macs', 'price.b4': 'Checkout by Creem — card or Apple Pay',
-  'price.cta': 'Buy with Creem', 'price.note': 'Buying opens the Motomotos app: pay there and this Mac unlocks on its own, no key needed. Paid on the web, or setting up another Mac? Enter the license key from your receipt email under Restore Purchase.',
+  'price.cta': 'Buy with Creem', 'price.note': 'Buying inside the Motomotos app binds lifetime access to your signed-in account — up to 3 Macs unlock automatically without pasting a license key. Older receipt keys still work under Restore Purchase.',
   'pay.title': 'WeChat Pay',
   'pay.scan': 'Scan with WeChat',
   'pay.wait': 'Waiting for payment…',
