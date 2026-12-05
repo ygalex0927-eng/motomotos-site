@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>motomotos changelog — what’s new in the Dynamic Island for Mac</title>
-<meta name="description" content="Release notes for motomotos, the Dynamic Island app for the Mac notch. Latest: 1.1.4 (December 4, 2026): hardware-bound encrypted local vault eliminating macOS Keychain password prompts, plus account-bound overseas lifetime unlock for up to 3 Macs without pasting license keys.">
+<meta name="description" content="Release notes for motomotos, the Dynamic Island app for the Mac notch. Latest: 1.1.5 (December 4, 2026): persistent notch update banner with one-click in-app auto-update and relaunch, smooth settings preview crossfade, redesigned expanded widget cards with Retina thumbnails, and 3D mochi cat toggle switches.">
 <link rel="canonical" href="https://motomotos.com/changelog/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="motomotos">
 <meta property="og:title" content="motomotos changelog — what’s new in the Dynamic Island for Mac">
-<meta property="og:description" content="Release notes for motomotos, the Dynamic Island app for the Mac notch. Latest: 1.1.4 (December 4, 2026): hardware-bound encrypted local vault eliminating macOS Keychain password prompts, plus account-bound overseas lifetime unlock for up to 3 Macs without pasting license keys.">
+<meta property="og:description" content="Release notes for motomotos, the Dynamic Island app for the Mac notch. Latest: 1.1.5 (December 4, 2026): persistent notch update banner with one-click in-app auto-update and relaunch, smooth settings preview crossfade, redesigned expanded widget cards with Retina thumbnails, and 3D mochi cat toggle switches.">
 <meta property="og:url" content="https://motomotos.com/changelog/">
 <meta property="og:image" content="https://motomotos.com/assets/film/poster.jpg">
 <meta property="og:image:width" content="1920">
@@ -17,15 +17,15 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="motomotos changelog — what’s new in the Dynamic Island for Mac">
-<meta name="twitter:description" content="Release notes for motomotos, the Dynamic Island app for the Mac notch. Latest: 1.1.4 (December 4, 2026): hardware-bound encrypted local vault eliminating macOS Keychain password prompts, plus account-bound overseas lifetime unlock for up to 3 Macs without pasting license keys.">
+<meta name="twitter:description" content="Release notes for motomotos, the Dynamic Island app for the Mac notch. Latest: 1.1.5 (December 4, 2026): persistent notch update banner with one-click in-app auto-update and relaunch, smooth settings preview crossfade, redesigned expanded widget cards with Retina thumbnails, and 3D mochi cat toggle switches.">
 <meta name="twitter:image" content="https://motomotos.com/assets/film/poster.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://motomotos.com/#org","name":"motomotos","url":"https://motomotos.com/","logo":"https://motomotos.com/assets/icon-256.png","email":"support@motomotos.com","sameAs":["https://github.com/ygalex0927-eng/motomotos-releases"]},{"@type":"WebPage","@id":"https://motomotos.com/changelog/#page","url":"https://motomotos.com/changelog/","name":"motomotos changelog — what’s new in the Dynamic Island for Mac","description":"Release notes for motomotos, the Dynamic Island app for the Mac notch. Latest: 1.1.4 (December 4, 2026): hardware-bound encrypted local vault eliminating macOS Keychain password prompts, plus account-bound overseas lifetime unlock for up to 3 Macs without pasting license keys.","dateModified":"2026-12-04","inLanguage":"en","isPartOf":{"@id":"https://motomotos.com/#site"},"about":{"@id":"https://motomotos.com/#app"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://motomotos.com/"},{"@type":"ListItem","position":2,"name":"Changelog","item":"https://motomotos.com/changelog/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://motomotos.com/#org","name":"motomotos","url":"https://motomotos.com/","logo":"https://motomotos.com/assets/icon-256.png","email":"support@motomotos.com","sameAs":["https://github.com/ygalex0927-eng/motomotos-releases"]},{"@type":"WebPage","@id":"https://motomotos.com/changelog/#page","url":"https://motomotos.com/changelog/","name":"motomotos changelog — what’s new in the Dynamic Island for Mac","description":"Release notes for motomotos, the Dynamic Island app for the Mac notch. Latest: 1.1.5 (December 4, 2026): persistent notch update banner with one-click in-app auto-update and relaunch, smooth settings preview crossfade, redesigned expanded widget cards with Retina thumbnails, and 3D mochi cat toggle switches.","dateModified":"2026-12-04","inLanguage":"en","isPartOf":{"@id":"https://motomotos.com/#site"},"about":{"@id":"https://motomotos.com/#app"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://motomotos.com/"},{"@type":"ListItem","position":2,"name":"Changelog","item":"https://motomotos.com/changelog/"}]}]}</script>
 <meta name="theme-color" content="#0B0B0D">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/icon-256.png">
 <link rel="stylesheet" href="/assets/fonts/jb.css">
-<link rel="stylesheet" href="/css/v2.css?v=202612040600">
-<link rel="stylesheet" href="/css/page.css?v=202612040600">
+<link rel="stylesheet" href="/css/v2.css?v=202612042200">
+<link rel="stylesheet" href="/css/page.css?v=202612042200">
 </head>
 <body>
 <header class="bar">
@@ -39,6 +39,16 @@
 <h1>Changelog</h1>
 <p class="lead">What changed in each version of motomotos. To update, use Settings › General › Check for Updates in the app, or download the latest version any time.</p>
 <p class="updated">Updated <time datetime="2026-12-04">December 4, 2026</time></p>
+<section class="release">
+  <h2>1.1.5 <time datetime="2026-12-04">December 4, 2026</time></h2>
+  <ul>
+    <li><strong>Persistent notch update banner and one-click in-app auto-update.</strong> When a new version is available, a persistent update strip appears under the collapsed notch with a release notes window; click Update Now to download, verify the Apple Developer ID signature, atomically swap the app, and relaunch automatically.</li>
+    <li><strong>Smooth MacBook settings preview transitions.</strong> Switching widgets in the top preview now uses a 240 ms ease-out crossfade while continuous slider adjustments stay instant.</li>
+    <li><strong>Redesigned expanded widget cards and Retina thumbnails.</strong> Crisp 2x Retina live widget previews in a clean 3-column grid with real system readings.</li>
+    <li><strong>3D mochi orange cat toggle switches and compact ear fix.</strong> New cat-shaped switches that peek their paws when enabled and nap when off, plus fixed left compact ear alignment while notch notices expand.</li>
+    <li><strong>Soft ambient gradient notice glow and configurable hover band.</strong> Replaced hard notice borders with smooth outward multi-stop gradient glows, deduplicated hover band modules so each feature appears once, and added independent left/right controls for the hover band’s top row beside the notch.</li>
+  </ul>
+</section>
 <section class="release">
   <h2>1.1.4 <time datetime="2026-12-04">December 4, 2026</time></h2>
   <ul>

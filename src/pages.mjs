@@ -197,13 +197,23 @@ ${cta}`,
     nav: 'changelog',
     type: 'WebPage',
     title: 'motomotos changelog — what’s new in the Dynamic Island for Mac',
-    desc: 'Release notes for motomotos, the Dynamic Island app for the Mac notch. Latest: 1.1.4 (December 4, 2026): hardware-bound encrypted local vault eliminating macOS Keychain password prompts, plus account-bound overseas lifetime unlock for up to 3 Macs without pasting license keys.',
+    desc: 'Release notes for motomotos, the Dynamic Island app for the Mac notch. Latest: 1.1.5 (December 4, 2026): persistent notch update banner with one-click in-app auto-update and relaunch, smooth settings preview crossfade, redesigned expanded widget cards with Retina thumbnails, and 3D mochi cat toggle switches.',
     h1: 'Changelog',
     lead: 'What changed in each version of motomotos. To update, use Settings › General › Check for Updates in the app, or download the latest version any time.',
     published: '2026-10-24',
     updated: '2026-12-04',
     crumbs: [['Changelog', '/changelog/']],
     body: `
+<section class="release">
+  <h2>1.1.5 <time datetime="2026-12-04">December 4, 2026</time></h2>
+  <ul>
+    <li><strong>Persistent notch update banner and one-click in-app auto-update.</strong> When a new version is available, a persistent update strip appears under the collapsed notch with a release notes window; click Update Now to download, verify the Apple Developer ID signature, atomically swap the app, and relaunch automatically.</li>
+    <li><strong>Smooth MacBook settings preview transitions.</strong> Switching widgets in the top preview now uses a 240 ms ease-out crossfade while continuous slider adjustments stay instant.</li>
+    <li><strong>Redesigned expanded widget cards and Retina thumbnails.</strong> Crisp 2x Retina live widget previews in a clean 3-column grid with real system readings.</li>
+    <li><strong>3D mochi orange cat toggle switches and compact ear fix.</strong> New cat-shaped switches that peek their paws when enabled and nap when off, plus fixed left compact ear alignment while notch notices expand.</li>
+    <li><strong>Soft ambient gradient notice glow and configurable hover band.</strong> Replaced hard notice borders with smooth outward multi-stop gradient glows, deduplicated hover band modules so each feature appears once, and added independent left/right controls for the hover band’s top row beside the notch.</li>
+  </ul>
+</section>
 <section class="release">
   <h2>1.1.4 <time datetime="2026-12-04">December 4, 2026</time></h2>
   <ul>

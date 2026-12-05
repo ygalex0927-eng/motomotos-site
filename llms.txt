@@ -11,7 +11,7 @@
 - Widgets: music (Apple Music, Spotify; lyrics for NetEase Cloud Music), calendar, pomodoro, battery, launcher, weather, to-do, notes, stickies, photos, mirror, shortcuts, volume and brightness HUD, token usage, custom background (picture, GIF or video), and a cat with 11 moods.
 - Languages: English, Simplified Chinese, Traditional Chinese, Japanese, Korean, German.
 - Privacy: runs on the Mac; doesn't read the keychain, collect credentials or upload code or chats.
-- Download: https://motomotos.com/downloads/Motomotos.dmg — signed with a Developer ID and notarized by Apple. Current version 1.1.4 (released 2026-12-04).
+- Download: https://motomotos.com/downloads/Motomotos.dmg — signed with a Developer ID and notarized by Apple. Current version 1.1.5 (released 2026-12-04).
 - Support: support@motomotos.com
 
 ## Pages
